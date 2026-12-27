@@ -47,3 +47,22 @@ test('all four complete phrases solve once, with notation containing note heads 
  const markup=staffMarkup(phrase);assert.equal((markup.match(/<ellipse/g)||[]).length,phrase.length);assert.ok(!/<text[^>]*>[A-G]</.test(markup));});
  assert.ok(m.solved.every(Boolean));
 });
+
+test('replay practice stays unscored until the clip finishes, including delayed decoded notes',()=>{
+ const m=new StanzaAttempts(phrases);m.prepareAttempt(1);
+ const practice=m.context();
+ for(const note of phrases[1])assert.equal(m.submit(note).ignored,true);
+ assert.deepEqual(m.matches[1],[null,null,null,null,null]);assert.equal(m.active,false);
+ assert.equal(m.finishPlayback(0),false);
+ assert.equal(m.finishPlayback(1),true);
+ assert.equal(m.submit('F',practice).ignored,true,'a click made during playback cannot count after decoding');
+ assert.equal(m.submit('F').correct,true);
+ assert.equal(m.finishPlayback(1),false,'duplicate playback events cannot rearm a finished attempt');
+ for(const note of 'ADED')m.submit(note);assert.equal(m.solved[1],true);
+ m.prepareAttempt(1);assert.equal(m.finishPlayback(1),false);assert.equal(m.active,false);
+});
+test('switching replay cancels the earlier pending attempt',()=>{
+ const m=new StanzaAttempts(phrases);m.prepareAttempt(1);m.prepareAttempt(2);
+ assert.equal(m.finishPlayback(1),false);assert.equal(m.active,false);
+ assert.equal(m.finishPlayback(2),true);assert.equal(m.submit('A').correct,true);
+});

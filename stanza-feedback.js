@@ -14,13 +14,24 @@ export function pitchClass(note) {
 export class StanzaAttempts {
   constructor(phrases) {
     this.phrases=phrases.map(phrase=>Array.from(phrase,pitchClass));
-    this.selected=null;this.active=false;this.run=0;this.solved=phrases.map(()=>false);
+    this.selected=null;this.pending=null;this.active=false;this.run=0;this.solved=phrases.map(()=>false);
     this.attempts=phrases.map(()=>[]);this.matches=phrases.map(p=>Array(p.length).fill(null));
   }
   beginAttempt(index) {
     if(!this.phrases[index])return false;
-    this.selected=index;this.run++;this.active=!this.solved[index];
+    this.selected=index;this.pending=null;this.run++;this.active=!this.solved[index];
     if(!this.solved[index])this.reset(index);
+    return true;
+  }
+  prepareAttempt(index) {
+    if(!this.beginAttempt(index))return false;
+    this.active=false;
+    this.pending=this.solved[index]?null:index;
+    return true;
+  }
+  finishPlayback(index) {
+    if(this.pending!==index||this.selected!==index)return false;
+    this.pending=null;this.run++;this.active=true;
     return true;
   }
   reset(index) {this.attempts[index]=[];this.matches[index]=this.phrases[index].map(()=>null);}

@@ -1,6 +1,6 @@
-import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-3';
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-4';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=staff-feedback-3';
+import {SamplePiano} from './sample-piano.js?v=staff-feedback-4';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';
@@ -187,7 +187,13 @@ export class FinalChallenge {
     complete.append(completeArt);
     this.images.push(completeArt);
     fitInstrument(document.getElementById('puzzle'));
-    this.player.onRest = () => this.reveal(null);
+    this.player.onRest = () => {
+      this.reveal(null);
+      if (!this.ending && this.feedback.finishPlayback(this.player.index)) {
+        this.renderFeedback();
+        document.getElementById('note-feedback-status').textContent = `Stanza ${this.player.index + 1}: your attempt is ready. Play the notes.`;
+      }
+    };
     this.piano = new SamplePiano({
       root: document.getElementById('future-key-regions'),
       settings: settings.piano,
@@ -238,10 +244,10 @@ export class FinalChallenge {
 
   repeatStanza(index) {
     if (!this.listened || this.sequential || this.ending || !this.entered || !this.ready) return;
-    this.feedback.beginAttempt(index);
+    this.feedback.prepareAttempt(index);
     document.getElementById('note-feedback-status').textContent = this.feedback.solved[index]
       ? `Replaying solved stanza ${index + 1}. Notation remains revealed.`
-      : `Stanza ${index + 1}: one attempt ready. Listen and play the notes.`;
+      : `Stanza ${index + 1}: listen first. Piano practice will not count until playback finishes.`;
     this.renderFeedback();
     this.player.replay(index);
   }
@@ -273,8 +279,8 @@ export class FinalChallenge {
         const match = this.feedback.matches[index][position];
         lamp.classList.toggle('is-lit', match === true);
         lamp.classList.toggle('is-wrong', match === false);
-        lamp.classList.toggle('is-next', !!enabled && this.feedback.active && selected && position === attemptLength);
-        const current = enabled && this.feedback.active && selected && position === attemptLength;
+        lamp.classList.toggle('is-next', !!enabled && (this.feedback.active || this.feedback.pending === index) && selected && position === attemptLength);
+        const current = enabled && (this.feedback.active || this.feedback.pending === index) && selected && position === attemptLength;
         lamp.setAttribute('aria-label', `Note ${position + 1}: ${current ? 'current note, yellow' : match === null ? 'not played' : match ? 'correct, green' : 'not matched, red'}`);
       });
     });
