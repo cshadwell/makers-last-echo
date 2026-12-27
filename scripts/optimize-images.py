@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess,json
 root=Path(__file__).resolve().parent.parent
 specs=[
+ ("CopperFrame.png","copper-frame-trimmed.png",600,0),
  ('Copper inlay musical scroll.png','copper-frame.jpg',600,90),
  ("Maker at the cottage doorway.png","epilogue.jpg",1672,88),
  ('Finished Walnut Piano by the Fireside.png','finished-piano.jpg',1672,88),

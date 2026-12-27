@@ -1,5 +1,6 @@
 // Web derivatives only; original supplied files remain in assets/.
 export const imageAssets = {
+  "CopperFrame.png": "web/copper-frame-trimmed.png",
   "Copper inlay musical scroll.png": "web/copper-frame.jpg",
   "Maker at the cottage doorway.png": "web/epilogue.jpg",
   "Finished Walnut Piano by the Fireside.png": "web/finished-piano.jpg",
