@@ -20,8 +20,11 @@ export function pianoKeyRegions(settings) {
 }
 
 export class SamplePiano {
-  constructor({root, settings}) {
+  constructor({root, settings, onNote = () => {}, captureNoteContext = () => null}) {
     this.root = root;
+    this.onNote = onNote;
+    this.captureNoteContext = captureNoteContext;
+    this.playQueue = Promise.resolve();
     this.settings = settings;
     this.enabled = false;
     this.generation = 0;
@@ -76,9 +79,16 @@ export class SamplePiano {
     return this.downloads.get(id);
   }
 
-  async play(id, key) {
-    if (!this.enabled) return;
-    const generation = this.generation;
+  play(id, key) {
+    if (!this.enabled) return Promise.resolve();
+    const generation = this.generation, context = this.captureNoteContext();
+    // Decode misses must not reorder rapid presses or judge them against a newly selected stanza.
+    this.playQueue = this.playQueue.catch(() => {}).then(() => this.playNow(id, key, generation, context));
+    return this.playQueue;
+  }
+
+  async playNow(id, key, generation, context) {
+    if (!this.enabled || generation !== this.generation) return;
     try {
       this.context ??= new (window.AudioContext || window.webkitAudioContext)();
       await this.context.resume();
@@ -107,12 +117,41 @@ export class SamplePiano {
         level.disconnect();
       };
       source.start();
+      this.onNote(id, context);
       this.status.hidden = true;
     } catch {
       this.buffers.delete(id);
       this.status.hidden = false;
       this.status.textContent = 'That piano key could not play. Tap it again to retry.';
     }
+  }
+
+  prepareEffect(url) {
+    this.effectLoads ??= new Map();
+    if (!this.effectLoads.has(url)) {
+      const task = fetch(url).then(response => {
+        if (!response.ok) throw Error('Effect unavailable');
+        return response.arrayBuffer();
+      }).catch(error => {this.effectLoads.delete(url);throw error;});
+      this.effectLoads.set(url, task);
+    }
+    return this.effectLoads.get(url);
+  }
+
+  async playEffect(url, volume) {
+    const generation = this.generation;
+    try {
+      if (!this.context || this.context.state !== 'running') return;
+      const bytes = await this.prepareEffect(url);
+      if (!this.buffers.has(url)) this.buffers.set(url, this.context.decodeAudioData(bytes.slice(0)));
+      const buffer = await this.buffers.get(url);
+      if (!this.enabled || generation !== this.generation) return;
+      const source = this.context.createBufferSource(), level = this.context.createGain();
+      source.buffer = buffer; level.gain.value = volume;
+      source.connect(level); level.connect(this.context.destination); this.voices.add(source);
+      source.onended = () => {this.voices.delete(source);source.disconnect();level.disconnect();};
+      source.start(); // Mechanical cue only: never emits a scored piano note.
+    } catch {} // An unavailable creak never delays or cancels the visual reveal.
   }
 
   setEnabled(enabled) {

@@ -1,6 +1,6 @@
 # The Maker’s Last Echo
 
-A standalone musical puzzle with a three-scene narrated prologue, four recorded stanzas, an interactive sampled piano, and a parchment answer dialog.
+A standalone musical puzzle with a four-scene narrated prologue, four recorded stanzas, an interactive sampled piano, and a parchment answer dialog.
 
 ## Run locally
 
@@ -45,3 +45,11 @@ A no-cache local test with a shared 4 Mbps limit completed the cottage image tra
 The fourth prologue scene uses the supplied `prologue4.mp3` unchanged and a web derivative of `Finished Walnut Piano by the Fireside.png`, with restrained drifting dust. After its narration ends, the scene fades to black over two seconds; the first stanza screen fades in over two seconds, holds for one second, then starts playback. Reduced motion skips the fades.
 
 A successful final-line submission keeps completion within the current visit, stops stanza/piano playback, and runs the two supplied epilogue recordings without changing the source files. The first plays while the completed parchment stays visible; its measured final audible decay at 11.34 seconds plus a 1.5-second pause triggers a two-second fade through black to the cottage doorway. The second starts after the image fades in. Its actual end fades to a black screen with white FauxAntique “The End” lettering. Interrupted or blocked narration offers a same-clip resume control. No notification service is connected. Completion is not saved: on a later visit, the final-line button is available again after entry/skip, while listening progress remains saved.
+
+## Stanza feedback
+
+After the first listening sequence, select a portrait or its replay button to work on that stanza. Each piano key advances one position in its phrase. A correct pitch lights that position; either octave is accepted. After a full unsuccessful phrase, the next key begins a fresh attempt. Selecting or replaying an unsolved stanza also clears that attempt.
+
+A completely correct phrase rolls the portrait upward to reveal handwritten staff notation, with a short mechanical cue. Solved staff windows remain available for the current visit, including during replays. The final written-answer step is unchanged. Feedback is not stored across visits. Reduced motion displays the reveal without scrolling.
+
+`stanza-feedback.js` contains positional scoring and staff rendering. The first staff uses the supplied `Hand-ruled treble clef on aged parchment.png` (served as `assets/web/staff-first.jpg`); the other staves render the configured pitches over the existing parchment. Lamps use `assets/lighton.png` and `assets/lightoff.png`. `assets/Turning-scroll.wav` is a short, faded excerpt of the preserved supplied `assets/Turning.wav`. These need no new dependencies.

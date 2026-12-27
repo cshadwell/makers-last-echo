@@ -67,3 +67,18 @@ test('piano mixes notes without controlling stanza audio and remains silent whil
     assert.equal(status.hidden, true);
   } finally { Object.assign(globalThis, original); }
 });
+
+test('rapid key presses keep input order and captured selection context; only sounding keys are scored',async()=>{
+ const {SamplePiano}=await import('../sample-piano.js');const original={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};
+ let selection=0,release;const heard=[],scored=[],status={hidden:true};
+ globalThis.document={getElementById:()=>status,createElement:()=>({dataset:{},style:{},setAttribute(){},addEventListener(){}})};
+ globalThis.fetch=async url=>{if(url.includes('white-01'))await new Promise(r=>{release=r;});return {ok:!url.includes('black-01'),arrayBuffer:async()=>new ArrayBuffer(8)};};
+ globalThis.window={AudioContext:class{state='running';destination={};async resume(){}async decodeAudioData(){return {}}createBufferSource(){return {connect(){},disconnect(){},start(){heard.push('note')},stop(){}}}createGain(){return {gain:{},connect(){},disconnect(){}}}}};
+ try{
+ const p=new SamplePiano({root:{append(){}},settings:config.challenge.piano,captureNoteContext:()=>selection,onNote:(id,context)=>scored.push([id,context])});p.setEnabled(true);
+ const one=p.play('white-01'),two=p.play('white-02');selection=1;
+ await new Promise(r=>setImmediate(r));assert.deepEqual(scored,[]);release();await Promise.all([one,two]);assert.deepEqual(scored,[['white-01',0],['white-02',0]]);assert.equal(heard.length,2);
+ await p.play('black-01');assert.equal(scored.length,2,'failed audio never counts as a note');
+ await p.playEffect('https://example.test/Turning-scroll.wav',.2);assert.equal(scored.length,2,'mechanism sound never counts');p.stop();
+ }finally{Object.assign(globalThis,original);}
+});

@@ -1,5 +1,6 @@
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-1';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=entrance-first-1';
+import {SamplePiano} from './sample-piano.js?v=staff-feedback-1';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';
@@ -49,6 +50,9 @@ export class FinalChallenge {
       const saved = JSON.parse(storage?.getItem(settings.storageKey));
       this.listened = saved?.listened === true || saved?.solved === true;
     } catch {}
+    this.feedback = new StanzaAttempts(settings.feedback.phrases);
+    this.selectButtons = [];
+    this.lamps = [];
     this.panels = [];
     this.buttons = [];
     this.images = [];
@@ -68,7 +72,33 @@ export class FinalChallenge {
       sharp.src = asset(stanza.sharp);
       sharp.alt = `Stanza ${index + 1}`;
       sharp.className = 'portrait-sharp';
-      frame.append(blurred, sharp);
+      const aperture = document.createElement('div'); aperture.className = 'window-aperture';
+      const roll = document.createElement('div'); roll.className = 'window-roll';
+      const portrait = document.createElement('div'); portrait.className = 'portrait-slot';
+      portrait.append(blurred, sharp);
+      const staff = document.createElement('div'); staff.className = 'staff-slot';
+      if (index === 0) {
+        const manuscript = new Image(); manuscript.src = asset('web/staff-first.jpg'); manuscript.alt = '';
+        staff.append(manuscript); this.images.push(manuscript);
+      } else staff.innerHTML = staffMarkup(settings.feedback.phrases[index]);
+      roll.append(portrait, staff); aperture.append(roll); frame.append(aperture);
+      const select = document.createElement('button');
+      select.type = 'button'; select.className = 'stanza-select'; select.disabled = true;
+      select.setAttribute('aria-label', `Select stanza ${index + 1}`); select.setAttribute('aria-pressed', 'false');
+      select.onclick = () => this.selectStanza(index);
+      frame.append(select); this.selectButtons.push(select);
+      const lamps = document.createElement('div'); lamps.className = 'note-lights';
+      lamps.setAttribute('role', 'group'); lamps.setAttribute('aria-label', `Stanza ${index + 1} note feedback`);
+      const lights = Array.from(settings.feedback.phrases[index], (_, position) => {
+        const lamp = document.createElement('span'); lamp.className = 'note-light'; lamp.setAttribute('role','img');
+        lamp.setAttribute('aria-label', `Note ${position + 1}: not played`);
+        for (const [file, className] of [['lightoff.png','light-off'],['lighton.png','light-on']]) {
+          const img = new Image(); img.src = asset(file); img.alt = ''; img.className = className;
+          lamp.append(img); this.images.push(img);
+        }
+        lamps.append(lamp); return lamp;
+      });
+      this.lamps.push(lights);
       const button = document.createElement('button');
       button.textContent = `Replay stanza ${index + 1}`;
       button.classList.add('wooden-button');
@@ -82,11 +112,10 @@ export class FinalChallenge {
       button.disabled = true;
       button.addEventListener('click', () => {
         if (this.listened && !this.sequential && this.ready) {
-          this.reveal(null);
-          this.player.replay(index);
+          this.selectStanza(index, {replay:true});
         }
       });
-      panel.append(frame, button);
+      panel.append(frame, button, lamps);
       document.getElementById('stanza-panels').append(panel);
       this.panels.push(frame);
       this.buttons.push(button);
@@ -171,6 +200,8 @@ export class FinalChallenge {
     this.piano = new SamplePiano({
       root: document.getElementById('future-key-regions'),
       settings: settings.piano,
+      captureNoteContext: () => this.feedback.context(),
+      onNote: (id, context) => this.judgeNote(id, context),
     });
     document.getElementById('retry-stanza').onclick = () => {
       if (this.player.phase === 'retry') this.player.retry();
@@ -209,7 +240,55 @@ export class FinalChallenge {
     this.render();
   }
 
-  prepare() { return this.player.prepare(); }
+  prepare() {
+    this.piano.prepareEffect(asset(this.settings.feedback.sound)).catch(() => {});
+    return this.player.prepare();
+  }
+
+  selectStanza(index, {replay = false} = {}) {
+    if (!this.listened || this.sequential || this.ending || !this.entered || !this.ready) return;
+    this.feedback.select(index);
+    this.renderFeedback();
+    if (replay) this.player.replay(index);
+    else if (this.player.active && this.player.index !== index) {
+      this.player.stop(); this.reveal(null);
+    }
+  }
+
+  judgeNote(id, context) {
+    if (!this.listened || this.sequential || this.ending || !this.entered) return;
+    const result = this.feedback.submit(pitchForKey(id), context);
+    if (result.ignored) return;
+    this.renderFeedback();
+    const status = document.getElementById('note-feedback-status');
+    status.textContent = result.solved
+      ? `Stanza ${result.index + 1} complete. Handwritten notation revealed.`
+      : `Stanza ${result.index + 1}, note ${result.position + 1} of ${this.settings.feedback.phrases[result.index].length}: ${result.correct ? 'correct' : 'not matched'}.${result.complete ? ' The next key starts a fresh attempt.' : ''}`;
+    if (result.solved) {
+      this.panels[result.index].style.setProperty('--roll-ms', `${this.settings.feedback.rollMs}ms`);
+      void this.piano.playEffect(asset(this.settings.feedback.sound), this.settings.feedback.soundVolume);
+    }
+  }
+
+  renderFeedback() {
+    if (!this.feedback) return;
+    const enabled = this.listened && !this.sequential && !this.ending && this.entered && this.ready;
+    this.panels.forEach((panel, index) => {
+      const selected = this.feedback.selected === index;
+      panel.classList.toggle('is-selected', !!enabled && selected);
+      panel.classList.toggle('is-melody-solved', !this.sequential && this.feedback.solved[index]);
+      const select = this.selectButtons[index];
+      select.disabled = !enabled; select.setAttribute('aria-pressed', String(!!enabled && selected));
+      select.setAttribute('aria-label', `Select stanza ${index + 1}${this.feedback.solved[index] ? ', notation revealed' : ''}`);
+      const attemptLength = this.feedback.attempts[index].length;
+      this.lamps[index].forEach((lamp, position) => {
+        const match = this.feedback.matches[index][position];
+        lamp.classList.toggle('is-lit', match === true);
+        lamp.classList.toggle('is-next', !!enabled && selected && !this.feedback.solved[index] && position === attemptLength);
+        lamp.setAttribute('aria-label', `Note ${position + 1}: ${match === null ? 'not played' : match ? 'correct' : 'not matched'}`);
+      });
+    });
+  }
 
   prepareEntry({playSequence = false, skipListening = false} = {}) {
     if (skipListening) { this.listened = true; this.save(); }
@@ -267,6 +346,7 @@ export class FinalChallenge {
     document.getElementById('complete-line').disabled = !enabled;
     document.getElementById('final-victory').hidden = !this.solved || this.sequential;
     this.reveal(this.player?.phase === 'playing' ? this.player.index : null);
+    this.renderFeedback();
   }
 
   save() {
