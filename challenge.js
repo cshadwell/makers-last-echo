@@ -1,6 +1,6 @@
-import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-5';
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=copper-frame-1';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=staff-feedback-5';
+import {SamplePiano} from './sample-piano.js?v=copper-frame-1';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';

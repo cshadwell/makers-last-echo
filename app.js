@@ -1,11 +1,11 @@
-import {KnockEntry} from './knock-entry.js?v=staff-feedback-5';
-import {CottageAtmosphere} from './cottage.js?v=staff-feedback-5';
-import {WorkshopAtmosphere} from './atmosphere.js?v=staff-feedback-5';
-import {NarratedPrologue} from './prologue.js?v=staff-feedback-5';
-import {config} from './config.js?v=staff-feedback-5';
+import {KnockEntry} from './knock-entry.js?v=copper-frame-1';
+import {CottageAtmosphere} from './cottage.js?v=copper-frame-1';
+import {WorkshopAtmosphere} from './atmosphere.js?v=copper-frame-1';
+import {NarratedPrologue} from './prologue.js?v=copper-frame-1';
+import {config} from './config.js?v=copper-frame-1';
 import {readProgress} from './logic.js';
-import {FinalChallenge} from './challenge.js?v=staff-feedback-5';
-import {Epilogue} from './epilogue.js?v=staff-feedback-5';
+import {FinalChallenge} from './challenge.js?v=copper-frame-1';
+import {Epilogue} from './epilogue.js?v=copper-frame-1';
 import {loadEntrance, loadImage} from './loading.js';
 const $ = id => document.getElementById(id);
 let storage; try { storage = window.localStorage; } catch {}
@@ -74,7 +74,7 @@ async function ensureChallenge() {
     // These CSS textures and the handwriting font are intentionally deferred too.
     await Promise.all([
       challenge.prepare(),
-      ...['assets/web/walnut.jpg', 'assets/web/portrait-frame.jpg'].map(async src => {
+      ...['assets/web/walnut.jpg', 'assets/web/copper-frame.jpg'].map(async src => {
         const image = new Image(); image.src = src; await loadImage(image);
       }),
     ]);
