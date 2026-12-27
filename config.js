@@ -16,7 +16,7 @@ export const config = {
       ['I swore to hold the years at bay,', 'Yet carved the heart of life away'],
     ],
     stanzaGapMs: 250,
-    feedback: {phrases: ['A', 'FADED', 'AGE', 'DEFACED'], rollMs:1800, sound:'Turning-scroll.wav', soundVolume:.22},
+    feedback: {phrases: ['A', 'FADED', 'AGE', 'DEFACED'], rollMs:4000, sound:'Turning-scroll.wav?v=staff-feedback-2', soundVolume:.22},
     // Measured final note decay below -60 dBFS, plus 0.20 seconds of release.
     // Playback endpoints leave the original recordings available in full.
     piano: {

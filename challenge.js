@@ -1,6 +1,6 @@
-import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-1';
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-2';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=staff-feedback-1';
+import {SamplePiano} from './sample-piano.js?v=staff-feedback-2';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';
@@ -77,10 +77,7 @@ export class FinalChallenge {
       const portrait = document.createElement('div'); portrait.className = 'portrait-slot';
       portrait.append(blurred, sharp);
       const staff = document.createElement('div'); staff.className = 'staff-slot';
-      if (index === 0) {
-        const manuscript = new Image(); manuscript.src = asset('web/staff-first.jpg'); manuscript.alt = '';
-        staff.append(manuscript); this.images.push(manuscript);
-      } else staff.innerHTML = staffMarkup(settings.feedback.phrases[index]);
+      staff.innerHTML = staffMarkup(settings.feedback.phrases[index]);
       roll.append(portrait, staff); aperture.append(roll); frame.append(aperture);
       const select = document.createElement('button');
       select.type = 'button'; select.className = 'stanza-select'; select.disabled = true;
@@ -284,8 +281,10 @@ export class FinalChallenge {
       this.lamps[index].forEach((lamp, position) => {
         const match = this.feedback.matches[index][position];
         lamp.classList.toggle('is-lit', match === true);
+        lamp.classList.toggle('is-wrong', match === false);
         lamp.classList.toggle('is-next', !!enabled && selected && !this.feedback.solved[index] && position === attemptLength);
-        lamp.setAttribute('aria-label', `Note ${position + 1}: ${match === null ? 'not played' : match ? 'correct' : 'not matched'}`);
+        const current = enabled && selected && !this.feedback.solved[index] && position === attemptLength;
+        lamp.setAttribute('aria-label', `Note ${position + 1}: ${current ? 'current note, yellow' : match === null ? 'not played' : match ? 'correct, green' : 'not matched, red'}`);
       });
     });
   }
