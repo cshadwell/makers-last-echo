@@ -48,7 +48,7 @@ A successful final-line submission keeps completion within the current visit, st
 
 ## Stanza feedback
 
-After the first listening sequence, select a portrait or its replay button to work on that stanza. Each piano key advances one position in its phrase. The current position glows amber; entered pitches turn green when correct or red when incorrect. Either octave is accepted. After a full unsuccessful phrase, the next key begins a fresh attempt. Selecting or replaying an unsolved stanza also clears that attempt.
+After the first listening sequence all lamps start off and the piano is available for unscored practice. Press a stanza’s Repeat button to replay it and arm one scored attempt. Each piano key advances one position in its phrase. The current position glows amber; entered pitches turn green when correct or red when incorrect. Either octave is accepted. After a full unsuccessful phrase, the red/green results remain visible and further piano playing is unscored. Press Repeat again to clear that stanza’s results and arm another attempt. Clicking a portrait does not arm an attempt.
 
 A completely correct phrase rolls the portrait upward over four seconds to reveal handwritten staff notation, with a short mechanical cue. Solved staff windows remain available for the current visit, including during replays. The final written-answer step is unchanged. Feedback is not stored across visits. Reduced motion displays the reveal without scrolling.
 

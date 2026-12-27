@@ -14,12 +14,12 @@ export function pitchClass(note) {
 export class StanzaAttempts {
   constructor(phrases) {
     this.phrases=phrases.map(phrase=>Array.from(phrase,pitchClass));
-    this.selected=0;this.run=0;this.solved=phrases.map(()=>false);
+    this.selected=null;this.active=false;this.run=0;this.solved=phrases.map(()=>false);
     this.attempts=phrases.map(()=>[]);this.matches=phrases.map(p=>Array(p.length).fill(null));
   }
-  select(index) {
+  beginAttempt(index) {
     if(!this.phrases[index])return false;
-    this.selected=index;this.run++;
+    this.selected=index;this.run++;this.active=!this.solved[index];
     if(!this.solved[index])this.reset(index);
     return true;
   }
@@ -27,12 +27,12 @@ export class StanzaAttempts {
   context() {return {stanza:this.selected,run:this.run};}
   submit(note,context=this.context()) {
     const index=this.selected,target=this.phrases[index];
-    if(context.run!==this.run||context.stanza!==index||this.solved[index]||!pitchClass(note))return {ignored:true};
-    if(this.attempts[index].length===target.length)this.reset(index);
+    if(!this.active||context.run!==this.run||context.stanza!==index||this.solved[index]||!pitchClass(note))return {ignored:true};
     const position=this.attempts[index].length,correct=pitchClass(note)===target[position];
     this.attempts[index].push(pitchClass(note));this.matches[index][position]=correct;
     const complete=this.attempts[index].length===target.length;
     const solved=complete&&this.matches[index].every(Boolean);
+    if(complete)this.active=false;
     if(solved)this.solved[index]=true;
     return {index,position,correct,complete,solved};
   }
