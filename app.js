@@ -1,11 +1,11 @@
-import {KnockEntry} from './knock-entry.js?v=staff-feedback-4';
-import {CottageAtmosphere} from './cottage.js?v=staff-feedback-4';
-import {WorkshopAtmosphere} from './atmosphere.js?v=staff-feedback-4';
-import {NarratedPrologue} from './prologue.js?v=staff-feedback-4';
-import {config} from './config.js?v=staff-feedback-4';
+import {KnockEntry} from './knock-entry.js?v=staff-feedback-5';
+import {CottageAtmosphere} from './cottage.js?v=staff-feedback-5';
+import {WorkshopAtmosphere} from './atmosphere.js?v=staff-feedback-5';
+import {NarratedPrologue} from './prologue.js?v=staff-feedback-5';
+import {config} from './config.js?v=staff-feedback-5';
 import {readProgress} from './logic.js';
-import {FinalChallenge} from './challenge.js?v=staff-feedback-4';
-import {Epilogue} from './epilogue.js?v=staff-feedback-4';
+import {FinalChallenge} from './challenge.js?v=staff-feedback-5';
+import {Epilogue} from './epilogue.js?v=staff-feedback-5';
 import {loadEntrance, loadImage} from './loading.js';
 const $ = id => document.getElementById(id);
 let storage; try { storage = window.localStorage; } catch {}

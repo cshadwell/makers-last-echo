@@ -1,6 +1,6 @@
-import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-4';
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=staff-feedback-5';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=staff-feedback-4';
+import {SamplePiano} from './sample-piano.js?v=staff-feedback-5';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';
@@ -279,8 +279,8 @@ export class FinalChallenge {
         const match = this.feedback.matches[index][position];
         lamp.classList.toggle('is-lit', match === true);
         lamp.classList.toggle('is-wrong', match === false);
-        lamp.classList.toggle('is-next', !!enabled && (this.feedback.active || this.feedback.pending === index) && selected && position === attemptLength);
-        const current = enabled && (this.feedback.active || this.feedback.pending === index) && selected && position === attemptLength;
+        lamp.classList.toggle('is-next', !!enabled && this.feedback.active && selected && position === attemptLength);
+        const current = enabled && this.feedback.active && selected && position === attemptLength;
         lamp.setAttribute('aria-label', `Note ${position + 1}: ${current ? 'current note, yellow' : match === null ? 'not played' : match ? 'correct, green' : 'not matched, red'}`);
       });
     });
