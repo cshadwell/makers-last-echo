@@ -570,3 +570,12 @@ body.studio-reveal::after { transition-duration: 1s; }
 .initial-listening .note-lights{display:none}
 .feedback-announcement{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.window-roll,.note-light .light-on{transition:none}}
+
+/* Keep the editable line in the last verse's flow, with room for the script's flourishes. */
+.full-poem-text { bottom:14%; }
+.final-poem-verse .parchment-entry { position:static; margin:0; color:inherit; }
+#line-dialog .final-poem-verse input {
+  display:block; width:100%; box-sizing:content-box; min-height:0;
+  height:1.35em; line-height:1.35; font-size:inherit; font-family:inherit;
+  padding:.8em 0; margin:-.8em 0; overflow:visible;
+}

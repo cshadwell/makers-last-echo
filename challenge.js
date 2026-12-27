@@ -1,6 +1,6 @@
-import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=copper-frame-2';
+import {StanzaAttempts, pitchForKey, staffMarkup} from './stanza-feedback.js?v=poem-line-fit-1';
 import {fitInstrument} from './instrument-fit.js';
-import {SamplePiano} from './sample-piano.js?v=copper-frame-2';
+import {SamplePiano} from './sample-piano.js?v=poem-line-fit-1';
 import {NarratedPrologue} from './prologue.js?v=entrance-first-1';
 
 import {assetURL as asset} from './image-assets.js';
@@ -143,6 +143,11 @@ export class FinalChallenge {
     fullPoem.alt = '';
     const fullText = document.getElementById('full-poem-text');
     settings.poemStanzas.forEach(lines => fullText.append(makeVerse(lines)));
+    const finalVerse = fullText.lastElementChild;
+    const finalGroup = document.createElement('div');
+    finalGroup.className = 'final-poem-verse';
+    finalVerse.replaceWith(finalGroup);
+    finalGroup.append(finalVerse, document.querySelector('.parchment-entry'));
     this.images.push(fullPoem);
 
     const piano = document.getElementById('keyboard-image');

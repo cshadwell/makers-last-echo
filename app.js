@@ -1,11 +1,11 @@
-import {KnockEntry} from './knock-entry.js?v=copper-frame-2';
-import {CottageAtmosphere} from './cottage.js?v=copper-frame-2';
-import {WorkshopAtmosphere} from './atmosphere.js?v=copper-frame-2';
-import {NarratedPrologue} from './prologue.js?v=copper-frame-2';
-import {config} from './config.js?v=copper-frame-2';
+import {KnockEntry} from './knock-entry.js?v=poem-line-fit-1';
+import {CottageAtmosphere} from './cottage.js?v=poem-line-fit-1';
+import {WorkshopAtmosphere} from './atmosphere.js?v=poem-line-fit-1';
+import {NarratedPrologue} from './prologue.js?v=poem-line-fit-1';
+import {config} from './config.js?v=poem-line-fit-1';
 import {readProgress} from './logic.js';
-import {FinalChallenge} from './challenge.js?v=copper-frame-2';
-import {Epilogue} from './epilogue.js?v=copper-frame-2';
+import {FinalChallenge} from './challenge.js?v=poem-line-fit-1';
+import {Epilogue} from './epilogue.js?v=poem-line-fit-1';
 import {loadEntrance, loadImage} from './loading.js';
 const $ = id => document.getElementById(id);
 let storage; try { storage = window.localStorage; } catch {}
