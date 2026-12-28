@@ -10,7 +10,7 @@ test('entrance readiness depends only on cottage, lighting, frames, and knock so
   assert.deepEqual(events,['cottage','lighting','k1','k2','k3','k4','knock sound','clickable']);
 });
 test('arrival HTML eagerly requests only the cottage image and entrance images stay within budget',()=>{
-  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const html=readFileSync(new URL('../play.html',import.meta.url),'utf8');
   const images=[...html.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]);
   assert.equal(images.filter(tag=>/\ssrc=/.test(tag)).length,1);
   assert.match(images.find(tag=>/\ssrc=/.test(tag)),/web\/cottage.jpg/);

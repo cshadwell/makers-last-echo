@@ -1,117 +1,13 @@
 <!doctype html>
-<html lang="en"><head><link rel="preload" as="image" href="assets/web/cottage.jpg" fetchpriority="high"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Maker's Last Echo</title><link rel="stylesheet" href="style.css?v=poem-line-fit-1"></head>
-<body class="prologue-playing cinematic-entry opening-black cottage-entry">
-<div id="cottage-entry" class="cottage-entry-screen" aria-label="A lantern-lit cottage doorway">
-<div class="cottage-picture">
-<img id="cottage-image" src="assets/web/cottage.jpg" fetchpriority="high" width="1672" height="941" alt="A still wooden cottage door with a brass dragon knocker between two warm leaded windows.">
-<button id="knocker-entry" class="knocker-entry" aria-label="Knock to enter the studio" title="Knock to enter the studio" disabled></button>
-<div class="knocker-frames" aria-hidden="true"><img class="knocker-frame knocker-frame-1" data-src="assets/web/knocker-1.jpg" width="320" height="449" alt=""><img class="knocker-frame knocker-frame-2" data-src="assets/web/knocker-2.jpg" width="320" height="449" alt=""><img class="knocker-frame knocker-frame-3" data-src="assets/web/knocker-3.jpg" width="320" height="449" alt=""><img class="knocker-frame knocker-frame-4" data-src="assets/web/knocker-4.jpg" width="320" height="449" alt=""></div>
-<svg viewBox="0 0 1672 941" aria-hidden="true" class="cottage-lighting" hidden>
-<defs>
-  <!-- Derive the lead-strip mask from the supplied pixels, rather than painting over the lattice. -->
-  <filter id="glass-luminance" color-interpolation-filters="sRGB">
-    <feColorMatrix type="saturate" values="0"/>
-    <feComponentTransfer><feFuncR type="linear" slope="5" intercept="-1"/><feFuncG type="linear" slope="5" intercept="-1"/><feFuncB type="linear" slope="5" intercept="-1"/></feComponentTransfer>
-  </filter>
-  <mask id="cottage-glass" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance">
-    <image data-href="assets/web/cottage.jpg" width="1672" height="941" filter="url(#glass-luminance)"/>
-  </mask>
-  <radialGradient id="cottage-reflection"><stop stop-color="#f8a84e" stop-opacity=".36"/><stop offset=".65" stop-color="#df852c" stop-opacity=".14"/><stop offset="1" stop-color="#df852c" stop-opacity="0"/></radialGradient>
-
-  <filter id="firelit-texture" color-interpolation-filters="sRGB">
-    <feComponentTransfer><feFuncR type="linear" slope="1.26"/><feFuncG type="linear" slope="1.12"/><feFuncB type="linear" slope=".92"/></feComponentTransfer>
-  </filter>
-  <radialGradient id="fire-patch-falloff"><stop stop-color="white"/><stop offset=".35" stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-<clipPath id="panes-left" clipPathUnits="userSpaceOnUse"><path d="M225 174 L312 175 L311 285 L219 284 Z M334 176 L420 179 L418 287 L331 285 Z M218 305 L310 307 L309 432 L215 431 Z M332 307 L418 307 L416 432 L330 432 Z"/></clipPath>
-<mask id="fire-left" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance"><g data-fire-window="left"><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/></g></mask>
-<clipPath id="panes-right" clipPathUnits="userSpaceOnUse"><path d="M1257 181 L1344 181 L1346 289 L1259 289 Z M1364 181 L1451 183 L1455 290 L1365 290 Z M1260 310 L1348 310 L1350 438 L1263 436 Z M1366 311 L1456 312 L1458 438 L1370 438 Z"/></clipPath>
-<mask id="fire-right" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance"><g data-fire-window="right"><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/><ellipse class="fire-patch" cx="0" cy="0" rx="95" ry="110" fill="url(#fire-patch-falloff)"/></g></mask>
-</defs>
-<g data-window="left">
-  <ellipse class="window-reflection" cx="318" cy="350" rx="184" ry="235" fill="url(#cottage-reflection)"/>
-  <g mask="url(#cottage-glass)">
-    <path class="window-dim" d="M225 174 L312 175 L311 285 L219 284 Z M334 176 L420 179 L418 287 L331 285 Z M218 305 L310 307 L309 432 L215 431 Z M332 307 L418 307 L416 432 L330 432 Z"/>
-    <g clip-path="url(#panes-left)"><image class="window-fire" data-href="assets/web/cottage.jpg" width="1672" height="941" filter="url(#firelit-texture)" mask="url(#fire-left)"/></g>
-  </g>
-</g>
-<g data-window="right">
-  <ellipse class="window-reflection" cx="1358" cy="355" rx="178" ry="238" fill="url(#cottage-reflection)"/>
-  <g mask="url(#cottage-glass)">
-    <path class="window-dim" d="M1257 181 L1344 181 L1346 289 L1259 289 Z M1364 181 L1451 183 L1455 290 L1365 290 Z M1260 310 L1348 310 L1350 438 L1263 436 Z M1366 311 L1456 312 L1458 438 L1370 438 Z"/>
-    <g clip-path="url(#panes-right)"><image class="window-fire" data-href="assets/web/cottage.jpg" width="1672" height="941" filter="url(#firelit-texture)" mask="url(#fire-right)"/></g>
-  </g>
-</g>
-</svg>
-</div></div>
-<button id="skip-prologue" hidden>Skip Prologue</button>
-<div id="prologue-recovery" class="prologue-recovery" hidden>
-  <p role="status">Tap to enable narration, or retry if playback was interrupted.</p>
-  <button id="retry-prologue">Resume narration</button>
-</div>
-<div id="handoff-curtain" aria-hidden="true"></div>
-<audio id="prologue-audio" preload="auto" hidden></audio>
-<header class="workshop-title"><p class="eyebrow">THE LAST THRESHOLD</p><h1>The Maker’s Last Echo</h1><p class="intro">What was left in silence may yet be heard.</p></header>
-<div class="workshop-layout" id="layout">
-<aside class="workshop-setting" aria-label="The Maker’s workshop">
-<div class="scene-frame"><div class="scene-stage" id="scene-stage">
-<div class="scene" id="scene"><img id="workshop-image" data-src="assets/web/workshop.jpg" alt="An unoccupied workshop with puzzle figures and maps on the table. A basset hound statue and dragon shield stand in the left doorway; the brass eye medallion hangs above a rune chart and maze on the right." width="1660" height="948"><div class="doorway-glow" aria-hidden="true"></div><div class="floor-spill" aria-hidden="true"></div><div class="light-shaft" aria-hidden="true"></div><div class="air-haze" aria-hidden="true"><i></i><i></i><i></i></div><div id="dust" aria-hidden="true"></div><div class="scene-dimmer" aria-hidden="true"></div></div>
-<div class="scene scene-workbench" id="workbench-scene" hidden>
-  <img id="workbench-image" data-src="assets/web/workbench.jpg" alt="Lantern-lit workbench with a wooden gear mechanism, tools, an ornate box and a framed portrait." width="1672" height="941">
-  <div class="lantern-glow" aria-hidden="true"></div>
-  <div class="light-shaft" aria-hidden="true"></div>
-  <div class="scene-dust" aria-hidden="true"></div>
-</div>
-<div class="scene scene-workbench scene-writing" id="writing-scene" hidden>
-  <img data-src="assets/web/writing-desk.jpg" alt="An unfinished parchment beside a lantern, quill and ink bottle, with a blurred portrait behind the desk." width="1672" height="941">
-  <div class="lantern-glow" aria-hidden="true"></div>
-  <div class="scene-dust" aria-hidden="true"></div>
-</div>
-
-<div class="scene scene-workbench scene-finished-piano" id="finished-piano-scene" hidden>
- <div class="finished-piano-art">
- <img data-src="assets/web/finished-piano.jpg" alt="The finished walnut piano with four blank parchment windows beside a warm fireplace." width="1672" height="941">
-<div class="scene-dust" aria-hidden="true"></div>
- </div>
-</div>
-
-</div></div>
-<div class="arrival" id="arrival"><p id="intro-status" role="status">The workshop stands empty. Enter when you are ready.</p><div class="controls"><button id="enter-workshop" disabled>Enter the studio</button><button id="resume-workshop" hidden>Resume saved puzzle</button><button id="replay-intro" hidden>Replay Introduction</button></div><p id="motion-status" class="small" hidden></p><p id="scene-status" role="status"></p></div>
-</aside>
-<main id="puzzle" hidden tabindex="-1" aria-label="The Maker’s final line">
-  <div id="stanza-panels" class="stanza-panels"></div>
-  <div id="stanza-readalong" class="stanza-readalong" hidden aria-label="Current stanza"></div>
-  <div class="final-line-control"><button id="complete-line" disabled>Complete the final line</button></div>
-  <div id="stanza-recovery" class="stanza-recovery" hidden>
-    <p id="stanza-status" role="status"></p>
-    <button id="retry-stanza">Retry playback</button>
-  </div>
-  <p id="final-victory" role="status" hidden>The final line is found. The Maker’s work is complete.</p>
-  <p id="save-status" role="status" hidden></p>
-  <div class="keyboard-art" id="keyboard-art">
-    <img id="keyboard-image" alt="Aged handmade piano keyboard">
-    <div id="future-key-regions" role="group" aria-label="Piano keyboard"></div>
-  </div>
-<p id="note-feedback-status" class="feedback-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
-<p id="piano-status" role="status" hidden></p>
-</main>
-</div>
-<dialog id="line-dialog" aria-labelledby="line-label">
-  <form id="line-form">
-    <div class="full-poem-sheet">
-      <img id="full-poem-image" alt="The Maker’s poem, with space for its missing final line">
-      <div id="full-poem-text" class="full-poem-text"></div>
-      <div class="parchment-entry">
-        <label for="missing-line" id="line-label">The missing final line</label>
-        <input id="missing-line" autocomplete="off" spellcheck="false" required>
-      </div>
-    </div>
-    <p id="line-feedback" role="status"></p>
-    <div class="dialog-actions"><button type="submit">Submit</button><button id="cancel-line" type="button">Cancel</button></div>
-  </form>
-</dialog>
-<div id="epilogue" hidden aria-label="The Maker’s epilogue">
-  <img data-src="assets/web/epilogue.jpg" alt="The Maker watches a boy leave the cottage into a sunlit green valley." width="1672" height="941" hidden>
-  <p class="the-end" hidden>The End</p>
-  <div class="epilogue-recovery" hidden><p>Narration was interrupted.</p><button type="button">Resume epilogue</button></div>
-</div>
-<script type="module" src="app.js?v=poem-line-fit-1"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17110c"><title>The Maker’s Last Echo</title>
+<style>
+:root{color-scheme:dark;font-family:Georgia,'Times New Roman',serif;color:#f2e5cb;background:#17110c}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 18px;background:radial-gradient(ellipse at top,#382719,#17110c 70%)}[hidden]{display:none!important}main{max-width:580px;width:100%;border:1px solid #957347;border-radius:16px;padding:clamp(22px,5vw,40px);box-shadow:inset 0 1px #c6a16e33,0 12px 40px #0005}h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:8px 0 20px;color:#efcf92}h2{font-size:20px;margin:26px 0 8px}p,li{font-size:17px;line-height:1.55}ol{padding-left:23px}li{padding-left:3px;margin:6px 0}.game-title{font-size:14px;letter-spacing:.08em;color:#c4a577;margin:0}label{display:block;margin:22px 0 8px;font-size:16px}input{display:block;width:100%;min-width:0;background:#0e0b08;color:#f2e5cb;border:1px solid #92764d;border-radius:7px;padding:12px;font:14px/1.4 system-ui}button{font:600 16px/1.3 system-ui;color:#f8e7c7;background:#4c3420;border:1px solid #bc965c;border-radius:8px;min-height:48px;padding:12px 18px;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}button:hover{background:#664728}:focus-visible{outline:3px solid #ffdb8f;outline-offset:3px}.note{color:#cbbda6;font-size:15px}#share-status{min-height:1.5em;color:#eed49c;font:15px/1.5 system-ui;margin-bottom:0}
+</style>
+<script src="device-gate.js?v=phone-gate-1" data-entry="landing"></script></head>
+<body><main id="device-message" hidden aria-labelledby="device-heading"><p class="game-title">The Maker’s Last Echo</p><h1 id="device-heading">Continue your adventure on a larger screen</h1>
+<p>This puzzle is designed for an <strong>iPad, laptop, or desktop computer</strong>. Phones are not supported because the sound and controls may not work reliably.</p>
+<h2>Using an iPhone? Send this page to your iPad or Mac</h2><ol><li>Open this page in <strong>Safari</strong> if it opened inside a QR scanner.</li><li>Tap Safari’s <strong>Share</strong> button, then <strong>AirDrop</strong>.</li><li>Select your nearby iPad or Mac and open the link there.</li></ol>
+<p>For a Windows computer or another device, copy the link and send it using Messages, email, or your preferred app.</p>
+<label for="puzzle-link">Your puzzle link</label><input id="puzzle-link" type="url" readonly aria-label="Your puzzle link" spellcheck="false"><div class="actions"><button id="copy-link" type="button">Copy Link</button><button id="share-link" type="button" hidden>Share Link</button></div><p id="share-status" role="status" aria-live="polite"></p>
+<p class="note">Open the link on your larger device to begin. Your progress will be saved in that browser.</p></main>
+<noscript><main><h1>JavaScript is needed</h1><p>Open this same address on an iPad, laptop, or desktop with JavaScript enabled to continue your adventure.</p></main></noscript></body></html>

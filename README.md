@@ -53,3 +53,7 @@ After the first listening sequence all lamps start off and the piano is availabl
 A completely correct phrase rolls the portrait upward over four seconds to reveal handwritten staff notation, with a short mechanical cue. Solved staff windows remain available for the current visit, including during replays. The final written-answer step is unchanged. Feedback is not stored across visits. Reduced motion displays the reveal without scrolling.
 
 `stanza-feedback.js` contains positional scoring and staff rendering. All four staves render the configured pitches consistently over the existing parchment. The original first-staff artwork is retained among the source assets. Lamps use `assets/lighton.png` and `assets/lightoff.png`. `assets/Turning-scroll.wav` is a four-second, faded excerpt of the preserved supplied `assets/Turning.wav`. These need no new dependencies.
+
+## Supported devices
+
+The existing QR and repository URL open a lightweight device-entry page. Phones receive AirDrop, native Share Link (when supported), and Copy Link instructions before game artwork/audio load. iPads and computers continue automatically to `play.html` in the same directory, preserving the query/fragment and existing origin-based saved progress. The playable page checks direct phone visits too. Detection uses device signals and physical screen dimensions, not browser window size; it is a compatibility gate, not a security boundary. No visitor tracking or new storage is added.
